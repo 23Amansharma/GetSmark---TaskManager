@@ -40,7 +40,7 @@ export default function AcceptInvite() {
       <div style={styles.card}>
         {/* Logo */}
         <div style={styles.logoWrap}>
-          <h2 style={styles.logo}>⚡ 5Mart W0rk</h2>
+          <h2 style={styles.logo}>⚡ GetSmark</h2>
         </div>
 
         {status === 'loading' && (
