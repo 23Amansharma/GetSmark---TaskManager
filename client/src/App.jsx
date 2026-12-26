@@ -3,7 +3,7 @@ import { useAuth } from './hooks/useAuth'
 import { AuthProvider } from './context/AuthContext'
 import Sidebar from './components/common/Sidebar'
 
-import Home from './pages/Home'
+import InfoPage from './pages/InfoPages'; import Home from './pages/Home'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import ForgotPassword from './pages/Forgotpassword'
@@ -43,9 +43,10 @@ function AppRoutes() {
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/accept-invite/:token" element={<AcceptInvite />} />
+      <Route path="/accept-invite" element={<AcceptInvite />} />
       <Route path="/how-it-works" element={<Home scrollTo="how" />} />
 
+      {['about', 'privacy', 'terms', 'contact', 'faq', 'task-management', 'project-teams', 'live-dashboard', 'secure-auth'].map(p => <Route key={p} path={`/${p}`} element={<InfoPage page={p} />} />)}
       {/* Protected Routes */}
       <Route path="/dashboard" element={
         <ProtectedRoute>

@@ -1,3 +1,4 @@
+import Chatbot from '../components/common/Chatbot'
 import { useNavigate } from 'react-router-dom'
 import { useState, useEffect, useRef } from 'react'
 import {
@@ -22,7 +23,10 @@ const sP = { fontFamily: 'DM Sans,sans-serif', fontSize: '1rem', color: C.muted,
 /* ════════════════════════════════
    NAVBAR
 ════════════════════════════════ */
+const PATHS = { 'About Us': '/about', 'Contact Us': '/contact', 'FAQ': '/faq' }
+
 function Navbar({ nav }) {
+  const openPage = t => t === 'Blog' ? window.open('https://23amansharma.medium.com/', '_blank', 'noopener') : nav(PATHS[t])
   const [scrolled, setScrolled] = useState(false)
   const [mob, setMob] = useState(false)
   const [featD, setFeatD] = useState(false)
@@ -36,43 +40,44 @@ function Navbar({ nav }) {
 
   const go = id => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setMob(false) }
 
-  const lk = { fontFamily: 'Syne,sans-serif', fontSize: '0.85rem', fontWeight: 500, color: C.black, background: 'none', border: 'none', cursor: 'pointer', padding: '0.45rem 0.8rem', borderRadius: 8, display: 'flex', alignItems: 'center', gap: 4, transition: 'background 0.18s', whiteSpace: 'nowrap' }
-  const drop = { position: 'absolute', top: 'calc(100% + 6px)', left: 0, background: C.white, border: `1px solid ${C.border}`, borderRadius: C.r, padding: '0.35rem', minWidth: 178, boxShadow: '0 12px 36px rgba(0,0,0,0.09)', zIndex: 200 }
+  const onDark = !scrolled && !mob; const fg = onDark ? C.white : C.black; const solid = !onDark
+  const lk = { fontFamily: 'Syne,sans-serif', fontSize: '0.85rem', fontWeight: 500, color: fg, background: 'none', border: 'none', cursor: 'pointer', padding: '0.45rem 0.8rem', borderRadius: 8, display: 'flex', alignItems: 'center', gap: 4, transition: 'background 0.18s', whiteSpace: 'nowrap' }
+  const drop = { position: 'absolute', top: '100%', left: 0, background: C.white, border: `1px solid ${C.border}`, borderRadius: C.r, padding: '0.35rem', minWidth: 178, boxShadow: '0 12px 36px rgba(0,0,0,0.09)', zIndex: 200 }
   const dl = { display: 'block', padding: '0.45rem 0.85rem', fontSize: '0.85rem', color: C.black, fontFamily: 'DM Sans,sans-serif', borderRadius: 8, cursor: 'pointer', border: 'none', background: 'none', width: '100%', textAlign: 'left', transition: 'background 0.15s' }
-  const btnG = { fontFamily: 'Syne,sans-serif', fontSize: '0.85rem', fontWeight: 600, padding: '0.5rem 1.1rem', borderRadius: 40, border: `1.5px solid ${C.border}`, background: 'transparent', color: C.black, cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.2s' }
-  const btnP = { ...btnG, background: C.black, color: C.white, border: 'none' }
+  const btnG = { fontFamily: 'Syne,sans-serif', fontSize: '0.85rem', fontWeight: 600, padding: '0.5rem 1.1rem', borderRadius: 40, border: `1.5px solid ${C.border}`, background: 'transparent', color: fg, cursor: 'pointer', whiteSpace: 'nowrap', transition: 'all 0.2s' }
+  const btnP = { ...btnG, background: onDark ? C.white : C.black, color: onDark ? C.black : C.white, border: 'none' }
 
   return (
-    <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000, background: scrolled ? 'rgba(255,255,255,0.94)' : 'transparent', backdropFilter: scrolled ? 'blur(18px)' : 'none', borderBottom: scrolled ? `1px solid ${C.border}` : '1px solid transparent', boxShadow: scrolled ? '0 2px 20px rgba(0,0,0,0.06)' : 'none', transition: 'all 0.3s ease' }}>
+    <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000, background: solid ? 'rgba(255,255,255,0.96)' : 'transparent', backdropFilter: solid ? 'blur(18px)' : 'none', borderBottom: solid ? `1px solid ${C.border}` : '1px solid transparent', boxShadow: solid ? '0 2px 20px rgba(0,0,0,0.06)' : 'none', transition: 'all 0.3s ease' }}>
       <GFonts />
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 clamp(1rem,3vw,2rem)', display: 'flex', alignItems: 'center', height: 64, gap: '1.5rem' }}>
         {/* Logo — replace with: <img src="/logo.png" style={{height:32}} alt="GetSmark" /> */}
         <a href="#" onClick={e => { e.preventDefault(); go('hero') }}
-          style={{ display: 'flex', alignItems: 'center', gap: 7, textDecoration: 'none', fontFamily: 'Syne,sans-serif', fontWeight: 800, fontSize: '1.2rem', color: C.black, letterSpacing: '-0.03em', flexShrink: 0 }}>
+          style={{ display: 'flex', alignItems: 'center', gap: 7, textDecoration: 'none', fontFamily: 'Syne,sans-serif', fontWeight: 800, fontSize: '1.2rem', color: fg, letterSpacing: '-0.03em', flexShrink: 0 }}>
           <img src="/logo.svg" alt="GetSmark" style={{ height: 32, width: 32 }} />
           GetSmark
         </a>
 
         <div className="gs-dlinks" style={{ display: 'flex', alignItems: 'center', gap: 2, flex: 1 }}>
           <div style={{ position: 'relative' }} onMouseEnter={() => setFeatD(true)} onMouseLeave={() => setFeatD(false)}>
-            <button style={lk} onMouseOver={e => e.currentTarget.style.background = '#f3f4f6'} onMouseOut={e => e.currentTarget.style.background = 'none'}>
+            <button style={lk} onMouseOver={e => e.currentTarget.style.background = 'rgba(128,128,128,0.18)'} onMouseOut={e => e.currentTarget.style.background = 'none'}>
               Features <ChevronDown size={12} style={{ transform: featD ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
             </button>
             {featD && <div style={drop}>
               {['Task Management', 'Project & Teams', 'Live Dashboard', 'Secure Auth'].map(t => (
-                <button key={t} style={dl} onClick={() => go('features')} onMouseOver={e => e.currentTarget.style.background = '#f3f4f6'} onMouseOut={e => e.currentTarget.style.background = 'none'}>{t}</button>
+                <button key={t} style={dl} onClick={() => nav({ 'Task Management': '/task-management', 'Project & Teams': '/project-teams', 'Live Dashboard': '/live-dashboard', 'Secure Auth': '/secure-auth' }[t])} onMouseOver={e => e.currentTarget.style.background = 'rgba(128,128,128,0.18)'} onMouseOut={e => e.currentTarget.style.background = 'none'}>{t}</button>
               ))}
             </div>}
           </div>
-          <button style={lk} onClick={() => go('why')} onMouseOver={e => e.currentTarget.style.background = '#f3f4f6'} onMouseOut={e => e.currentTarget.style.background = 'none'}>Why GetSmark</button>
-          <button style={lk} onClick={() => go('how')} onMouseOver={e => e.currentTarget.style.background = '#f3f4f6'} onMouseOut={e => e.currentTarget.style.background = 'none'}>How It Works</button>
+          <button style={lk} onClick={() => go('why')} onMouseOver={e => e.currentTarget.style.background = 'rgba(128,128,128,0.18)'} onMouseOut={e => e.currentTarget.style.background = 'none'}>Why GetSmark</button>
+          <button style={lk} onClick={() => go('how')} onMouseOver={e => e.currentTarget.style.background = 'rgba(128,128,128,0.18)'} onMouseOut={e => e.currentTarget.style.background = 'none'}>How It Works</button>
           <div style={{ position: 'relative' }} onMouseEnter={() => setSupD(true)} onMouseLeave={() => setSupD(false)}>
-            <button style={lk} onMouseOver={e => e.currentTarget.style.background = '#f3f4f6'} onMouseOut={e => e.currentTarget.style.background = 'none'}>
+            <button style={lk} onMouseOver={e => e.currentTarget.style.background = 'rgba(128,128,128,0.18)'} onMouseOut={e => e.currentTarget.style.background = 'none'}>
               Support <ChevronDown size={12} style={{ transform: supD ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
             </button>
             {supD && <div style={drop}>
               {['About Us', 'Contact Us', 'Blog', 'FAQ'].map(t => (
-                <button key={t} style={dl} onMouseOver={e => e.currentTarget.style.background = '#f3f4f6'} onMouseOut={e => e.currentTarget.style.background = 'none'}>{t}</button>
+                <button key={t} style={dl} onClick={() => openPage(t)} onMouseOver={e => e.currentTarget.style.background = 'rgba(128,128,128,0.18)'} onMouseOut={e => e.currentTarget.style.background = 'none'}>{t}</button>
               ))}
             </div>}
           </div>
@@ -83,7 +88,7 @@ function Navbar({ nav }) {
           <button style={btnP} onClick={() => nav('/signup')} onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 18px rgba(0,0,0,0.18)' }} onMouseOut={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'none' }}>Get Started</button>
         </div>
 
-        <button className="gs-ham" onClick={() => setMob(!mob)} style={{ display: 'none', background: 'none', border: 'none', cursor: 'pointer', marginLeft: 'auto', padding: 4 }}>
+        <button className="gs-ham" onClick={() => setMob(!mob)} style={{ display: 'none', background: 'none', border: 'none', cursor: 'pointer', marginLeft: 'auto', padding: 4, color: fg }}>
           {mob ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
@@ -93,6 +98,7 @@ function Navbar({ nav }) {
           {[['features', 'Features'], ['why', 'Why GetSmark'], ['how', 'How It Works']].map(([id, label]) => (
             <button key={id} style={{ ...lk, justifyContent: 'flex-start' }} onClick={() => go(id)}>{label}</button>
           ))}
+          {['About Us', 'Contact Us', 'Blog', 'FAQ'].map(t => <button key={t} style={{ ...lk, justifyContent: 'flex-start' }} onClick={() => openPage(t)}>{t}</button>)}
           <div style={{ borderTop: `1px solid ${C.border}`, margin: '0.4rem 0' }} />
           <button style={{ ...lk, justifyContent: 'flex-start' }} onClick={() => { nav('/login'); setMob(false) }}>Login</button>
           <button style={{ ...btnP, justifyContent: 'center', borderRadius: 10 }} onClick={() => { nav('/signup'); setMob(false) }}>Get Started</button>
@@ -513,16 +519,16 @@ function Footer({ nav }) {
         {/* Quick Links */}
         <div>
           <h4 style={colH}>Quick Links</h4>
-          {['Features', 'How It Works', 'Why GetSmark', 'Reviews'].map(l => (
-            <a key={l} style={colA} onMouseOver={e => e.target.style.color = C.black} onMouseOut={e => e.target.style.color = C.muted}>{l}</a>
+          {['Features', 'How It Works', 'Why GetSmark', 'Reviews', 'Blog'].map(l => (
+            <a key={l} href={{ 'Privacy Policy': '/privacy', 'Terms of Use': '/terms', 'About': '/about', 'Contact Us': '/contact', 'FAQ': '/faq', 'Features': '#features', 'How It Works': '#how', 'Why GetSmark': '#why', 'Reviews': '#reviews', 'Blog': 'https://23amansharma.medium.com/' }[l]} style={colA} onMouseOver={e => e.target.style.color = C.black} onMouseOut={e => e.target.style.color = C.muted}>{l}</a>
           ))}
         </div>
 
         {/* Legal & Support */}
         <div>
           <h4 style={colH}>Legal & Support</h4>
-          {['Privacy Policy', 'Terms of Use', 'Contact Us', 'FAQ'].map(l => (
-            <a key={l} style={colA} onMouseOver={e => e.target.style.color = C.black} onMouseOut={e => e.target.style.color = C.muted}>{l}</a>
+          {['Privacy Policy', 'Terms of Use', 'About', 'Contact Us', 'FAQ'].map(l => (
+            <a key={l} href={{ 'Privacy Policy': '/privacy', 'Terms of Use': '/terms', 'About': '/about', 'Contact Us': '/contact', 'FAQ': '/faq', 'Features': '#features', 'How It Works': '#how', 'Why GetSmark': '#why', 'Reviews': '#reviews', 'Blog': 'https://23amansharma.medium.com/' }[l]} style={colA} onMouseOver={e => e.target.style.color = C.black} onMouseOut={e => e.target.style.color = C.muted}>{l}</a>
           ))}
         </div>
 
@@ -564,58 +570,6 @@ function Footer({ nav }) {
 /* ════════════════════════════════
    CHATBOT
 ════════════════════════════════ */
-function Chatbot() {
-  const [open, setOpen] = useState(false)
-  const [msgs, setMsgs] = useState([{ bot: true, text: "Hey! 👋 I'm Smark. How can I help?" }])
-  const [inp, setInp] = useState('')
-  const bodyRef = useRef()
-  const replies = [
-    'GetSmark is free to try — sign up in seconds, no card needed.',
-    'You can create projects, add team members, and start assigning tasks right away.',
-    'Tasks have priority levels (HIGH / MEDIUM / LOW) and move through TODO → IN PROGRESS → DONE.',
-    'The dashboard shows live stats: completion rate, overdue tasks, workload per member, and a 7-day trend.',
-    'Auth uses OTP email verification + JWT sessions — secure from day one.',
-    'Reach us at hello@getsmark.io — we reply within 2 hours.',
-  ]
-  let ri = 0
-  const send = () => {
-    if (!inp.trim()) return
-    setMsgs(p => [...p, { bot: false, text: inp }])
-    setInp('')
-    setTimeout(() => {
-      setMsgs(p => [...p, { bot: true, text: replies[ri++ % replies.length] }])
-      setTimeout(() => { if (bodyRef.current) bodyRef.current.scrollTop = 99999 }, 30)
-    }, 650)
-  }
-
-  return (
-    <>
-      <button onClick={() => setOpen(!open)} style={{ position: 'fixed', bottom: '1.75rem', right: '1.75rem', width: 52, height: 52, borderRadius: '50%', background: C.black, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 28px rgba(0,0,0,0.22)', zIndex: 900, transition: 'all 0.22s' }}
-        onMouseOver={e => e.currentTarget.style.transform = 'scale(1.07)'}
-        onMouseOut={e => e.currentTarget.style.transform = 'none'}>
-        {open ? <X size={19} color="white" /> : <MessageSquare size={19} color="white" />}
-      </button>
-      <div style={{ position: 'fixed', bottom: '5rem', right: '1.75rem', width: 'min(320px, calc(100vw - 2rem))', background: C.white, borderRadius: C.rLg, boxShadow: '0 20px 60px rgba(0,0,0,0.16)', border: `1px solid ${C.border}`, zIndex: 900, overflow: 'hidden', transition: 'all 0.3s cubic-bezier(.4,0,.2,1)', transform: open ? 'translateY(0) scale(1)' : 'translateY(18px) scale(0.96)', opacity: open ? 1 : 0, pointerEvents: open ? 'auto' : 'none' }}>
-        <div style={{ background: C.black, padding: '0.9rem 1.1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontFamily: 'Syne,sans-serif', fontWeight: 700, fontSize: '0.9rem', color: C.white }}>GetSmark Support</span>
-          <button onClick={() => setOpen(false)} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.6)', cursor: 'pointer', fontSize: '1.1rem' }}>×</button>
-        </div>
-        <div ref={bodyRef} style={{ height: 240, overflowY: 'auto', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-          {msgs.map((m, i) => (
-            <div key={i} style={{ maxWidth: '82%', padding: '0.55rem 0.85rem', borderRadius: 11, fontFamily: 'DM Sans,sans-serif', fontSize: '0.85rem', lineHeight: 1.6, background: m.bot ? C.off : C.black, color: m.bot ? C.black : C.white, alignSelf: m.bot ? 'flex-start' : 'flex-end' }}>{m.text}</div>
-          ))}
-        </div>
-        <div style={{ padding: '0.65rem 0.9rem', borderTop: `1px solid ${C.border}`, display: 'flex', gap: '0.4rem' }}>
-          <input value={inp} onChange={e => setInp(e.target.value)} onKeyDown={e => e.key === 'Enter' && send()} placeholder="Type a message…"
-            style={{ flex: 1, border: `1px solid ${C.border}`, borderRadius: 40, padding: '0.45rem 0.85rem', fontSize: '0.83rem', outline: 'none', fontFamily: 'DM Sans,sans-serif', minWidth: 0 }} />
-          <button onClick={send} style={{ background: C.black, border: 'none', borderRadius: '50%', width: 32, height: 32, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <Send size={13} color="white" />
-          </button>
-        </div>
-      </div>
-    </>
-  )
-}
 
 /* ════════════════════════════════
    HOME PAGE
